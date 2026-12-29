@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- README: measured comparison of direct database reads against the Things MCP server, and a note that writing stays with the app
+
 ## [1.1.0] - 2026-11-07
 
 ### Added

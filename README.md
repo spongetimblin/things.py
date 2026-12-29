@@ -106,6 +106,12 @@ The task management app Things stores all your to-dos in a SQLite database file 
 
 If any aspect of the API seems overly complex or doesn't meet your needs, please don't hesitate to add a new issue [here](https://github.com/thingsapi/things.py/issues).
 
+### Reading directly versus the MCP server
+
+Things 3.26 ships an MCP server (`thingscli mcp`) that reads and writes through the app. It returns one page per JSON-RPC call, which is fine for a single list but slow for whole-library work: reading the whole library through the server takes about 6 s and 200 round trips. Reading it straight from the SQLite file takes about 50 ms for all to-dos, projects and areas, roughly two orders of magnitude faster.
+
+things.py only reads. Writing stays with the app: use the Things URL scheme, Shortcuts, or the MCP server.
+
 ### Terminology
 
 Here are the core technical terms used involving the database:
