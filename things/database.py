@@ -269,7 +269,8 @@ class Database:
             "",
         )
         next_instance_start_date_filter = make_thingsdate_filter(
-            f"TASK.{DATE_NEXT_INSTANCE_START}", next_instance_start_date
+            null_if_unset_thingsdate(f"TASK.{DATE_NEXT_INSTANCE_START}"),
+            next_instance_start_date,
         )
 
         # Sometimes a task is _not_ set to trashed, but its context
@@ -1150,7 +1151,7 @@ def null_if_unset_thingsdate(sql_expression: str) -> str:
 
     It is NULL when the "Things date" is unset, else the Things date itself.
     Things stores 0001-01-01 instead of NULL in some date columns, such as
-    `rt1_nextInstanceStartDate` when a repeating to-do has no next instance.
+    `rt1_nextInstanceStartDate` when a to-do does not repeat.
     Sometimes bits below the day field are set as well (69769 rather than
     69760), so any date in year 1 counts as unset.
 
