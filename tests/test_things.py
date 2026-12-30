@@ -385,6 +385,12 @@ class ThingsCase(unittest.TestCase):  # pylint: disable=R0904
             )
             self.assertEqual(expected, len(templates))
 
+        # To-dos that don't repeat have no next instance. Things stores
+        # 0001-01-01 for them instead of NULL, which must count as unset.
+        for value, expected in ((True, 0), ("past", 0), (False, len(todos))):
+            non_repeating = things.todos(next_instance_start_date=value)
+            self.assertEqual(expected, len(non_repeating))
+
         with self.assertRaises(ValueError):
             things.tasks(is_repeating_template="invalid_value")
         with self.assertRaises(ValueError):
